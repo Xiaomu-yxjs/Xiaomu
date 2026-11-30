@@ -1,0 +1,327 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/base';
+
+const wechat = 'alOwOjo';
+const qrCode = withBase('/images/wechat-qr.webp');
+---
+
+<BaseLayout
+  title="联系客服 | 小苜-游戏测评站"
+  description="小苜-游戏测评站客服联系方式：微信扫码或搜索微信号 alOwOjo，咨询下载安装、测评纠错、攻略投稿与合作事宜。"
+>
+  <section class="wrap support">
+    <div class="support-head">
+      <p class="eyebrow">Support</p>
+      <h1>联系客服</h1>
+      <p class="support-sub">下载、测评内容或投稿上有问题，加微信说一声就行。</p>
+    </div>
+
+    <div class="support-grid">
+      <article class="s-card s-card--qr" aria-labelledby="wx-title">
+        <div class="s-card-head">
+          <h2 id="wx-title">微信客服</h2>
+          <span class="s-state">扫码添加</span>
+        </div>
+
+        <div class="qr-frame">
+          <img
+            class="qr-img"
+            src={qrCode}
+            alt="微信客服二维码，扫码添加微信号 alOwOjo"
+            width="687"
+            height="687"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <p class="qr-tip">用微信「扫一扫」，或长按图片保存后从相册识别。</p>
+
+        <div class="wx-row">
+          <div class="wx-id">
+            <span>微信号</span>
+            <code id="wx-id">{wechat}</code>
+          </div>
+          <button class="btn copy-btn" id="copy-wx" type="button" data-copy={wechat}>
+            复制微信号
+          </button>
+        </div>
+        <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
+      </article>
+
+      <div class="s-side">
+        <article class="s-card">
+          <h2>怎么找到我们</h2>
+          <ol class="s-steps">
+            <li><b>1</b><span>扫左边的二维码，或复制微信号在微信里搜索添加。</span></li>
+            <li><b>2</b><span>直接说问题，附上游戏名或页面链接会更快。</span></li>
+            <li><b>3</b><span>消息看到后尽快回复。</span></li>
+          </ol>
+        </article>
+
+        <article class="s-card">
+          <h2>这些事都可以问</h2>
+          <ul class="s-list">
+            <li>下载与安装、渠道包选择</li>
+            <li>测评内容纠错、游戏信息补充</li>
+            <li>攻略投稿与内容建议</li>
+            <li>站点体验问题、合作咨询</li>
+          </ul>
+        </article>
+
+        <div class="s-links">
+          <a class="link" href={withBase('/library/')}>去游戏库</a>
+          <a class="link" href={withBase('/guides/')}>逛攻略</a>
+          <a class="link" href={withBase('/')}>回首页</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const btn = document.getElementById('copy-wx') as HTMLButtonElement | null;
+  const note = document.getElementById('copy-note');
+  let timer: number | undefined;
+
+  btn?.addEventListener('click', async () => {
+    const text = btn.dataset.copy ?? '';
+    let ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        ta.remove();
+      }
+    } catch (e) {
+      ok = false;
+    }
+
+    btn.textContent = ok ? '已复制' : '复制失败';
+    if (note) {
+      note.textContent = ok
+        ? '微信号已复制，打开微信搜索即可添加。'
+        : '没能自动复制，请手动选中上方微信号复制。';
+    }
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      btn.textContent = '复制微信号';
+      if (note) note.textContent = '';
+    }, 2800);
+  });
+</script>
+
+<style>
+  .support {
+    padding-block: var(--sp-9);
+  }
+
+  .support-head {
+    max-width: 660px;
+    margin-bottom: var(--sp-7);
+  }
+
+  .support-head h1 {
+    margin-top: var(--sp-3);
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.2;
+  }
+
+  .support-sub {
+    margin-top: var(--sp-3);
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+
+  .support-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: var(--sp-6);
+    align-items: start;
+  }
+
+  .s-side {
+    display: grid;
+    gap: var(--sp-5);
+  }
+
+  .s-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    /* 亮草地上小字也要清楚，卡片用更实的深绿玻璃 */
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    box-shadow: var(--glow);
+    padding: var(--sp-7);
+  }
+
+  .s-card h2 {
+    font-size: 18px;
+  }
+
+  .s-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+  }
+
+  .s-state {
+    flex: none;
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-3);
+    font-size: 11px;
+  }
+
+  /* 二维码必须有纯白底和安静区，微信相机才稳定识别 */
+  .qr-frame {
+    width: min(100%, 320px);
+    margin: var(--sp-6) auto var(--sp-4);
+    padding: 14px;
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: 0 14px 40px -20px rgba(0, 0, 0, 0.7);
+  }
+
+  .qr-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    /* 白底卡片内的图不继承主题的浅色文字阴影 */
+    text-shadow: none;
+  }
+
+  .qr-tip {
+    color: var(--ink-2);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .wx-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+    margin-top: var(--sp-6);
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .wx-id {
+    display: grid;
+    gap: 4px;
+  }
+
+  .wx-id span {
+    color: var(--ink-3);
+    font-size: 11px;
+    font-family: var(--mono);
+    letter-spacing: 0.1em;
+  }
+
+  .wx-id code {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    user-select: all;
+  }
+
+  .copy-btn {
+    height: 40px;
+    padding-inline: var(--sp-5);
+    font-size: 13px;
+  }
+
+  .copy-note {
+    min-height: 18px;
+    margin-top: var(--sp-3);
+    color: var(--ink-2);
+    font-size: 12px;
+  }
+
+  .s-steps {
+    list-style: none;
+    margin: var(--sp-5) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .s-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    color: var(--ink-2);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .s-steps b {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .s-list {
+    margin: var(--sp-5) 0 0;
+    padding-left: 1.2em;
+    color: var(--ink-2);
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  .s-list li::marker {
+    color: var(--accent);
+  }
+
+  .s-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-6);
+    padding-inline: var(--sp-2);
+  }
+
+  @media (max-width: 860px) {
+    .support-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .support {
+      padding-block: var(--sp-7);
+    }
+    .s-card {
+      padding: var(--sp-6) var(--sp-5);
+    }
+    .s-links {
+      gap: var(--sp-5);
+    }
+    .wx-row {
+      justify-content: flex-start;
+    }
+  }
+</style>

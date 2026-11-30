@@ -11,6 +11,7 @@ const nav = [
 const isActive = (href: string) =>
   href === '/' ? current === '/' : href.startsWith('/library') ? current.startsWith('/library') : false;
 const onGuides = current.startsWith('/guides');
+const onSupport = current.startsWith('/support');
 ---
 
 <header class="hdr">
@@ -40,7 +41,7 @@ const onGuides = current.startsWith('/guides');
 
     <nav class="nav" aria-label="主导航">
       {nav.map((item) => (
-        <a href={withBase(item.href)} class:list={['nav-link', { active: isActive(item.href) }]}>
+        <a href={withBase(item.href)} class:list={['nav-link', { 'nav-link--about': item.href === '/#about', active: isActive(item.href) }]}>
           {item.label}
         </a>
       ))}
@@ -62,6 +63,21 @@ const onGuides = current.startsWith('/guides');
       <span class="theme-label theme-label--day">日间</span>
       <span class="theme-label theme-label--night">夜间</span>
     </button>
+
+    <a
+      class:list={['hdr-support', { active: onSupport }]}
+      href={withBase('/support/')}
+      aria-label="联系客服"
+      title="联系客服"
+    >
+      <svg class="support-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 13v-1a8 8 0 0 1 16 0v1"></path>
+        <path d="M4 13h2.4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2Z"></path>
+        <path d="M20 13h-2.4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1H19a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2Z"></path>
+        <path d="M17.5 19c0 1.4-1.1 2.5-2.5 2.5H13"></path>
+      </svg>
+      <span class="support-label">客服</span>
+    </a>
   </div>
 </header>
 
@@ -127,6 +143,8 @@ const onGuides = current.startsWith('/guides');
     transition: color 0.18s var(--ease);
     position: relative;
     padding-block: 4px;
+    /* 页头多了一个客服按钮，导航宁可让位也不能折成竖排 */
+    white-space: nowrap;
   }
 
   .nav-link:hover {
@@ -203,10 +221,42 @@ const onGuides = current.startsWith('/guides');
     flex: none;
   }
 
+  /* 页头最右侧的客服入口，和主题按钮同款胶囊，凑成一组工具按钮 */
+  .hdr-support {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding-inline: 12px;
+    flex: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.18s var(--ease), background 0.18s var(--ease),
+      border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+  }
+
+  .hdr-support:hover,
+  .hdr-support.active {
+    color: var(--ink);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: 0 0 16px rgba(92, 224, 144, 0.28);
+  }
+
+  .support-ico {
+    flex: none;
+  }
+
   @media (max-width: 767px) {
     .hdr-inner {
       height: 60px;
-      gap: var(--sp-4);
+      gap: 10px;
     }
     .brand-full {
       display: none;
@@ -227,14 +277,37 @@ const onGuides = current.startsWith('/guides');
       display: inline;
     }
     .nav {
-      gap: var(--sp-3);
+      gap: 10px;
     }
     .theme-toggle {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       padding: 0;
     }
     .theme-label {
+      display: none;
+    }
+    /* 手机上客服收成同尺寸的圆形图标，不挤占品牌与导航 */
+    .hdr-support {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+    }
+    .support-label {
+      display: none;
+    }
+  }
+
+  /* 最窄的手机：让「关于」（首页锚点，页脚也有）暂时让位，
+     否则五个控件挤在一行会把导航文字压成竖排 */
+  @media (max-width: 430px) {
+    .hdr-inner {
+      gap: 8px;
+    }
+    .nav {
+      gap: 8px;
+    }
+    .nav-link--about {
       display: none;
     }
   }
