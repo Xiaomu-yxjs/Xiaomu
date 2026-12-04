@@ -1,5 +1,35 @@
 [
   {
+    "id": "g013",
+    "slug": "cqss3d",
+    "title": "传奇盛世移动版-3D点卡",
+    "category": "角色扮演",
+    "badge": "new",
+    "cover": "cqss3d",
+    "icon": "cqss3d",
+    "description": "39 游戏《传奇盛世移动版》的 3D 点卡版本。玛法大陆的盟重、祖玛、赤月等经典地图以 3D 场景重做，保留战法道三职业与打宝、BOSS 争夺、沙巴克攻城。采用点卡计时，商城不卖装备，装备与材料靠打怪掉落、由玩家在交易行自由流通，支持安卓 / iOS / PC 三端互通。",
+    "platform": ["Android", "iOS", "PC"],
+    "tags": ["传奇", "3D", "点卡", "自由交易"],
+    "externalUrl": "https://www.3975.com/gamedetail/index/?id=389",
+    "downloads": [],
+    "screenshots": ["cqss3d-1", "cqss3d-2", "cqss3d-3", "cqss3d-4"]
+  },
+  {
+    "id": "g014",
+    "slug": "xxtl",
+    "title": "小小屠龙-冰雪传奇",
+    "category": "角色扮演",
+    "badge": "hot",
+    "cover": "xxtl",
+    "icon": "xxtl",
+    "description": "冰雪 IP 正版授权、3975 游戏发行的经典 1.76 复古传奇手游。写实画面重现经典地图，即时 PK、打宝爆装、万人攻城与行会战构成主要内容，支持实时语音组队，主打原汁原味的散人打宝体验。",
+    "platform": ["Android", "iOS"],
+    "tags": ["冰雪", "1.76", "打宝PK", "攻城"],
+    "externalUrl": "https://www.3975.com/gamedetail/index/?id=454",
+    "downloads": [],
+    "screenshots": ["xxtl-1", "xxtl-2", "xxtl-3", "xxtl-4"]
+  },
+  {
     "id": "g010",
     "slug": "jizhan",
     "title": "机战：钢铁巨舰",
